@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { X, Tag } from 'lucide-react';
 import { useAuth } from '../context/Authcontext';
-import { DISCOUNT_CODE, DISCOUNT_PCT } from '../promo';
+import { DISCOUNT_ACTIVE, DISCOUNT_CODE, DISCOUNT_PCT } from '../promo';
 
 
 const FirstTimeBanner = () => {
@@ -13,7 +13,7 @@ const FirstTimeBanner = () => {
     const hasFirstPurchase = userProfile?.firstPurchaseComplete === true;
 
     // Also hide if they dismissed this session
-    if (dismissed || hasFirstPurchase) return null;
+    if (!DISCOUNT_ACTIVE || dismissed || hasFirstPurchase) return null;
 
     const handleCopy = () => {
         navigator.clipboard.writeText(DISCOUNT_CODE).then(() => {

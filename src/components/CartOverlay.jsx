@@ -5,7 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/Authcontext';
 import { doc, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase';
-import { DISCOUNT_CODE, DISCOUNT_PCT } from '../promo';
+import { DISCOUNT_ACTIVE, DISCOUNT_CODE, DISCOUNT_PCT } from '../promo';
 
 const fmt = (cents) => `$${(cents / 100).toFixed(2)}`;
 
@@ -183,7 +183,7 @@ const CheckoutModal = () => {
                             </div>
 
                             {/* Discount Code */}
-                            {!userProfile?.firstPurchaseComplete && (
+                            {DISCOUNT_ACTIVE && !userProfile?.firstPurchaseComplete && (
                                 <div className="space-y-1">
                                     <p className="text-[10px] font-bold uppercase tracking-widest text-[#1a110d]/40">Discount Code</p>
                                     <div className="flex gap-2">

@@ -4,3 +4,8 @@
 export const DISCOUNT_CODE = 'FIRSTRX';
 export const DISCOUNT_PCT = 15;
 
+// Off: the checkout couldn't stop the code being reused, and FIRSTRX moves to
+// Shopify's discount codes. While false, the banner and code field are hidden
+// and the payment function never applies a discount.
+export const DISCOUNT_ACTIVE = false;
+
