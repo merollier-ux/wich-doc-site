@@ -1,5 +1,5 @@
 import { randomUUID } from 'crypto';
-import { DISCOUNT_CODE, DISCOUNT_PCT } from '../../src/promo.js';
+import { DISCOUNT_ACTIVE, DISCOUNT_CODE, DISCOUNT_PCT } from '../../src/promo.js';
 import { sendOrderEmail } from '../lib/order-email.js';
 
 const SQUARE_API = 'https://connect.squareup.com/v2';
@@ -48,7 +48,8 @@ export const handler = async (event) => {
         return json(500, { error: 'Square not configured' });
     }
 
-    const applyDiscount = typeof discountCode === 'string'
+    const applyDiscount = DISCOUNT_ACTIVE
+        && typeof discountCode === 'string'
         && discountCode.trim().toUpperCase() === DISCOUNT_CODE;
 
     const square = async (path, body) => {

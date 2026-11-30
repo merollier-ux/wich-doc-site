@@ -63,7 +63,7 @@ export const memberRecipes = [
         activeTime: "30 min/day",
         totalTime: "5 days",
         yield: "1 active starter",
-        image: "blog1.png",
+        image: "bread1.webp",
         ingredients: [
             "200g whole wheat flour",
             "200g unbleached all-purpose flour",
@@ -88,7 +88,7 @@ export const memberRecipes = [
         activeTime: "1 hour",
         totalTime: "24 hours",
         yield: "4–6 portions",
-        image: "blog2.png",
+        image: "food1.webp",
         ingredients: [
             "1 side sockeye salmon, pin-boned, skin on",
             "120g kosher salt",
@@ -114,7 +114,7 @@ export const memberRecipes = [
         activeTime: "20 min",
         totalTime: "48 hours (infusion)",
         yield: "500ml",
-        image: "blog3.png",
+        image: "food3.webp",
         ingredients: [
             "500ml raw wildflower honey",
             "60ml rye whiskey (bourbon works too)",
@@ -134,7 +134,7 @@ export const memberRecipes = [
 ];
 
 export const initialBlogPosts = [
-    { id: 1, title: "The Alchemy of Wild Yeast", category: "Science", excerpt: "Wild yeast is an ecosystem. Our starter is a living member of the team.", date: "Oct 12, 2025", image: "blog1.png", content: "At The 'Wich Doc, we don't buy yeast by the pound; we cultivate it by the hour. Our sourdough starter, nicknamed 'The Patient Zero,' is a complex colony of wild bacteria and yeast harvested right here in Parksville. This slow fermentation process doesn't just provide rise; it predigests the gluten, creating a loaf that is easier on the gut and richer in micronutrients." },
-    { id: 2, title: "Why We Smoke Our Own Salmon", category: "Ingredients", excerpt: "The difference between pre-packaged and house-smoked is the difference between a photocopy and a painting.", date: "Oct 28, 2025", image: "blog2.png", content: "When we developed the 'Coastal Remedy,' we knew standard lox wouldn't suffice. We began experimenting with cold-smoking techniques using maple wood from the island. By controlling the temperature to stay below 80°F, we preserve the delicate omega-3 fatty acids while infusing a deep, smoky resonance." },
-    { id: 3, title: "The Salami Discovery", category: "Procedures", excerpt: "Why our cold-cut selection is more than just a sandwich filler.", date: "Nov 15, 2025", image: "blog3.png", memberOnly: true, content: "Building the perfect salami profile requires more than just meat and salt; it requires patience and a specific island humidity. We've been analyzing the drying rates of our locally sourced pork to ensure every 'prescription' has the exact snap and salt content needed to spike your dopamine levels." }
+    { id: 1, title: "The Alchemy of Wild Yeast", category: "Science", excerpt: "Wild yeast is an ecosystem. Our starter is a living member of the team.", date: "Oct 12, 2025", image: "bread1.webp", content: "At The 'Wich Doc, we don't buy yeast by the pound; we cultivate it by the hour. Our sourdough starter, nicknamed 'The Patient Zero,' is a complex colony of wild bacteria and yeast harvested right here in Parksville. This slow fermentation process doesn't just provide rise; it predigests the gluten, creating a loaf that is easier on the gut and richer in micronutrients." },
+    { id: 2, title: "Why We Smoke Our Own Salmon", category: "Ingredients", excerpt: "The difference between pre-packaged and house-smoked is the difference between a photocopy and a painting.", date: "Oct 28, 2025", image: "food1.webp", content: "When we developed the 'Coastal Remedy,' we knew standard lox wouldn't suffice. We began experimenting with cold-smoking techniques using maple wood from the island. By controlling the temperature to stay below 80°F, we preserve the delicate omega-3 fatty acids while infusing a deep, smoky resonance." },
+    { id: 3, title: "The Salami Discovery", category: "Procedures", excerpt: "Why our cold-cut selection is more than just a sandwich filler.", date: "Nov 15, 2025", image: "food3.webp", memberOnly: true, content: "Building the perfect salami profile requires more than just meat and salt; it requires patience and a specific island humidity. We've been analyzing the drying rates of our locally sourced pork to ensure every 'prescription' has the exact snap and salt content needed to spike your dopamine levels." }
 ];

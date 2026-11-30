@@ -5,7 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/Authcontext';
 import { doc, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase';
-import { DISCOUNT_CODE, DISCOUNT_PCT } from '../promo';
+import { DISCOUNT_ACTIVE, DISCOUNT_CODE, DISCOUNT_PCT } from '../promo';
 
 const fmt = (cents) => `$${(cents / 100).toFixed(2)}`;
 
@@ -14,8 +14,9 @@ const CheckoutModal = () => {
     const { cartItems, cartTotal, clearCart, setCheckoutOpen } = useCart();
     const { user, userProfile } = useAuth();
     const cardRef = useRef(null);
-    const [name, setName] = useState('');
-    const [email, setEmail] = useState('');
+    // Pre-filled for signed-in users (auth has finished loading before any page renders).
+    const [name, setName] = useState(userProfile?.displayName ?? '');
+    const [email, setEmail] = useState(user?.email ?? '');
     const [discountInput, setDiscountInput] = useState('');
     const [discountApplied, setDiscountApplied] = useState(false);
     const [discountError, setDiscountError] = useState('');
@@ -27,26 +28,19 @@ const CheckoutModal = () => {
 
     const onClose = () => setCheckoutOpen(false);
 
-    // Pre-fill email if signed in
-    useEffect(() => {
-        if (user?.email) setEmail(user.email);
-        if (userProfile?.displayName) setName(userProfile.displayName);
-    }, [user, userProfile]);
+    const appId = import.meta.env.VITE_SQUARE_APPLICATION_ID;
+    const locationId = import.meta.env.VITE_SQUARE_LOCATION_ID;
+    let setupError = '';
+    if (!window.Square) {
+        setupError = 'Square payment SDK not loaded. Please refresh and try again.';
+    } else if (!appId || !locationId) {
+        const missing = [!appId && 'VITE_SQUARE_APPLICATION_ID', !locationId && 'VITE_SQUARE_LOCATION_ID']
+            .filter(Boolean).join(' and ');
+        setupError = `Missing env var(s): ${missing}. Restart netlify dev after adding them.`;
+    }
 
     useEffect(() => {
-        if (!window.Square) {
-            setErrorMsg('Square payment SDK not loaded. Please refresh and try again.');
-            return;
-        }
-        const appId = import.meta.env.VITE_SQUARE_APPLICATION_ID;
-        const locationId = import.meta.env.VITE_SQUARE_LOCATION_ID;
-
-        if (!appId || !locationId) {
-            const missing = [!appId && 'VITE_SQUARE_APPLICATION_ID', !locationId && 'VITE_SQUARE_LOCATION_ID']
-                .filter(Boolean).join(' and ');
-            setErrorMsg(`Missing env var(s): ${missing}. Restart netlify dev after adding them.`);
-            return;
-        }
+        if (setupError) return;
 
         let cancelled = false;
         const init = async () => {
@@ -61,7 +55,7 @@ const CheckoutModal = () => {
                 if (cancelled) { card.destroy(); return; }
                 await card.attach('#card-container');
                 cardRef.current = card;
-            } catch (err) {
+            } catch {
                 if (!cancelled) setErrorMsg('Could not load payment form. Please refresh and try again.');
             }
         };
@@ -71,7 +65,7 @@ const CheckoutModal = () => {
             cardRef.current?.destroy?.();
             cardRef.current = null;
         };
-    }, []);
+    }, [setupError, appId, locationId]);
 
     const handleApplyDiscount = () => {
         setDiscountError('');
@@ -189,7 +183,7 @@ const CheckoutModal = () => {
                             </div>
 
                             {/* Discount Code */}
-                            {!userProfile?.firstPurchaseComplete && (
+                            {DISCOUNT_ACTIVE && !userProfile?.firstPurchaseComplete && (
                                 <div className="space-y-1">
                                     <p className="text-[10px] font-bold uppercase tracking-widest text-[#1a110d]/40">Discount Code</p>
                                     <div className="flex gap-2">
@@ -232,10 +226,10 @@ const CheckoutModal = () => {
                                 <div id="card-container" className="bg-white border-2 border-[#1a110d]/20 rounded p-3 min-h-[80px]" />
                             </div>
 
-                            {errorMsg && (
+                            {(errorMsg || setupError) && (
                                 <div className="flex items-start gap-2 text-red-600 text-xs bg-red-50 border border-red-200 rounded p-3">
                                     <AlertCircle size={14} className="shrink-0 mt-0.5" />
-                                    <span>{errorMsg}</span>
+                                    <span>{errorMsg || setupError}</span>
                                 </div>
                             )}
 

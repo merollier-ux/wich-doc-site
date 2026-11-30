@@ -23,7 +23,15 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // Capitalised names are components used only in JSX (e.g. `{ icon: Icon }`).
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^[A-Z_]' }],
+      // Context files also export their hook; that only costs a full reload in dev.
+      'react-refresh/only-export-components': ['error', { allowConstantExport: true, allowExportNames: ['useAuth', 'useCart'] }],
     },
+  },
+  {
+    // Netlify functions run on Node, not in the browser.
+    files: ['netlify/**/*.js'],
+    languageOptions: { globals: globals.node },
   },
 ])

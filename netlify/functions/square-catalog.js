@@ -38,7 +38,7 @@ export const handler = async () => {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(items),
         };
-    } catch (err) {
+    } catch {
         return { statusCode: 502, body: JSON.stringify({ error: 'Failed to reach Square' }) };
     }
 };
