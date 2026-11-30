@@ -15,7 +15,7 @@ const Home = () => {
         try {
             const advice = await callAI('dose');
             setDailyDose(advice);
-        } catch (err) {
+        } catch {
             setDailyDose("A sandwich a day keeps the hunger away.");
         } finally {
             setIsLoadingDose(false);

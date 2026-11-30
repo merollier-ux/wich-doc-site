@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { X, Tag } from 'lucide-react';
 import { useAuth } from '../context/Authcontext';
 import { DISCOUNT_CODE, DISCOUNT_PCT } from '../promo';

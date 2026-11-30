@@ -6,7 +6,6 @@ import Footer from './components/Footer';
 import CartOverlay from './components/CartOverlay';
 import ErrorBoundary from './components/ErrorBoundary';
 import ProtectedRoute from './components/ProtectedRoute';
-import InstallPrompt from './components/InstallPrompt';
 import FirstTimeBanner from './components/FirstTimeBanner';
 import Links from './pages/Links';
 import Portal from './pages/Portal';
@@ -65,7 +64,6 @@ function App() {
                     <Route path="/catering"  element={<WithLayout><Catering /></WithLayout>} />
                 </Routes>
                 <FirstTimeBanner />
-                <InstallPrompt />
             </ErrorBoundary>
         </Router>
     );

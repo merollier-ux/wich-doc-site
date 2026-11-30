@@ -1,16 +1,20 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Image } from 'lucide-react';
 
 const SmartImage = ({ src, alt, className, lazy = true }) => {
     const [imgSrc, setImgSrc] = useState(src);
     const [hasRetried, setHasTried] = useState(false);
     const [error, setError] = useState(false);
-    
-    useEffect(() => {
+
+    // A new src starts fresh. Adjusting state during render (not in an effect)
+    // avoids a wasted render with the old image.
+    const [prevSrc, setPrevSrc] = useState(src);
+    if (src !== prevSrc) {
+        setPrevSrc(src);
         setImgSrc(src);
         setHasTried(false);
         setError(false);
-    }, [src]);
+    }
 
     const handleError = () => {
         if (!hasRetried) {

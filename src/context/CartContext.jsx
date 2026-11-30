@@ -1,9 +1,30 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 const CartContext = createContext(null);
 
+// The cart survives a refresh. Prices here are display-only: checkout charges
+// what the Square catalog says, so a stale or edited saved price changes nothing.
+const STORAGE_KEY = 'wichdoc-cart';
+
+const loadCart = () => {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved) ? saved.filter(i => i && i.variationId && i.qty > 0) : [];
+    } catch {
+        return [];
+    }
+};
+
 export const CartProvider = ({ children }) => {
-    const [cartItems, setCartItems] = useState([]);
+    const [cartItems, setCartItems] = useState(loadCart);
+
+    useEffect(() => {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cartItems));
+        } catch {
+            // Private browsing or full storage: the cart still works, it just won't persist.
+        }
+    }, [cartItems]);
     const [cartOpen, setCartOpen] = useState(false);
     const [checkoutOpen, setCheckoutOpen] = useState(false);
 
